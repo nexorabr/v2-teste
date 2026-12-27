@@ -40,9 +40,10 @@ var perto=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isI
 $$('[data-entra]').filter(function(el){return el.getBoundingClientRect().top>innerHeight*.9}).forEach(function(el){el.classList.add('wait');perto.observe(el);io.observe(el)});
 })();
 
-/* Contador de visitas (2026-12-26): abriu, tempo e rolagem vão para a planilha "Visitas dos sites". Ver contador.py. */
+/* Contador de visitas (2026-12-26): abriu, tempo e rolagem vão para a planilha "Visitas dos sites". Ver contador.py.
+   Site em lote (Script v2, nexorabr.github.io/<lote>/<site>/) conta como "<lote>--<site>"; site de repositório próprio, como antes. */
 (function(){if(window.__nx)return;window.__nx=1;try{if(/[?&]eu=1/.test(location.search))localStorage.nxEu=1;if(localStorage.nxEu||navigator.webdriver)return}catch(_){}
-var U='https://script.google.com/macros/s/AKfycbyFytInwyWP-kM-YPjTfCUeLyS7k-RDUWj7mnm_q9KVO40GN4NDI3y2jcAiJPwiyg-n/exec',s=location.pathname.split('/')[1]||location.hostname,t0=Date.now(),mx=0,id=Math.random().toString(36).slice(2,10),a=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'celular':'pc',fim=0;
+var U='https://script.google.com/macros/s/AKfycbyFytInwyWP-kM-YPjTfCUeLyS7k-RDUWj7mnm_q9KVO40GN4NDI3y2jcAiJPwiyg-n/exec',s=location.pathname.split('/').filter(function(x){return x&&!/\.html?$/.test(x)}).join('--')||location.hostname,t0=Date.now(),mx=0,id=Math.random().toString(36).slice(2,10),a=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'celular':'pc',fim=0;
 function rol(){var h=document.documentElement;mx=Math.max(mx,Math.min(100,Math.round((scrollY+innerHeight)/Math.max(1,h.scrollHeight)*100)))}
 function env(e){var q='?s='+encodeURIComponent(s)+'&e='+e+'&t='+Math.round((Date.now()-t0)/1000)+'&r='+mx+'&id='+id+'&a='+a;try{if(!navigator.sendBeacon(U+q))throw 0}catch(_){try{fetch(U+q,{method:'POST',mode:'no-cors',keepalive:true})}catch(_){}}}
 addEventListener('scroll',rol,{passive:true});rol();env('abriu');
